@@ -1511,12 +1511,13 @@ function apriModificaNota(idx) {
 }
 
 function primaEmoji(s) {
-  s = (s || '').trim();
+  s = (s || '').replace(/\s+/g, '');
   if (!s) return '⭐️';
+  const MAX = 2;
   if (window.Intl && Intl.Segmenter) {
-    return [...new Intl.Segmenter().segment(s)][0].segment;
+    return [...new Intl.Segmenter().segment(s)].slice(0, MAX).map(x => x.segment).join('');
   }
-  return Array.from(s)[0];
+  return Array.from(s).slice(0, MAX).join('');
 }
 
 function salvaNota() {
